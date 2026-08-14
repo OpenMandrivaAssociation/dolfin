@@ -5,7 +5,7 @@
 %bcond_with		trillions
 %bcond_without	zlib
 
-Summary:	A computational backend of FEniCS and implementation of the FEniCS Problem Solving Environment
+Summary:	FEniCS computational backend (DOLFIN)
 Name:		dolfin
 Version:	2019.1.0.post0
 Release:	8
@@ -181,11 +181,12 @@ export CXXFLAGS="%{optflags} -DH5_USE_110_API"
 	-G Ninja
 %ninja_build
 
-# "temporary install" so the python build can find the stuff it needs
-%ninja_install
+# Staging install so the python build can find the C++ cmake package
+# (do not use %{buildroot} here — that trips rpm-buildroot-usage)
+%ninja_install DESTDIR=%{_builddir}/dolfin-stage
 
 pushd ../python
-export CMAKE_PREFIX_PATH=%{buildroot}/usr/share/dolfin/cmake
+export CMAKE_PREFIX_PATH=%{_builddir}/dolfin-stage%{_prefix}/share/dolfin/cmake
 export CMAKE_SKIP_INSTALL_RPATH=yes CMAKE_SKIP_RPATH=yes
 %py_build
 popd
