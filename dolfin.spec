@@ -8,7 +8,7 @@
 Summary:	FEniCS computational backend (DOLFIN)
 Name:		dolfin
 Version:	2019.1.0.post0
-Release:	8
+Release:	9
 License:	LGPLv3+
 Group:		Sciences/Mathematics
 URL:		https://fenicsproject.org
